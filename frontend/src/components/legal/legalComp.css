@@ -1,0 +1,203 @@
+/* A4 Size Container Styles */
+.Legal {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.Legal__Container {
+  width: 100%;
+  max-width: 210mm; /* A4 width */
+  min-height: 297mm; /* A4 height */
+  padding: 30mm 25mm; /* Standard A4 margins */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: white;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  margin: 0 auto;
+}
+
+/* Print-specific styles */
+@media print {
+  .Legal {
+    padding: 0;
+    background-color: white;
+    min-height: auto;
+  }
+  
+  .Legal__Container {
+    box-shadow: none;
+    margin: 0;
+    padding: 25mm;
+    max-width: 100%;
+    min-height: auto;
+    page-break-after: always;
+  }
+  
+  /* Ensure links are visible in print */
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+}
+
+/* Typography optimized for A4 */
+.Legal__Container h1 {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #1a212f;
+  line-height: 1.2;
+}
+
+.Legal__Container h3 {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  margin: 20px 0 10px 0;
+  color: #1a212f;
+  line-height: 1.3;
+}
+
+.Legal__Container h4 {
+  color: #1a212f;
+  letter-spacing: -0.01em;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 18px 0 8px 0;
+  line-height: 1.4;
+}
+
+.Legal__Container p,
+.Legal__Container li {
+  color: #333;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  text-align: justify;
+}
+
+.Legal__Container ul,
+.Legal__Container ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.Legal__Container li {
+  margin-bottom: 6px;
+}
+
+.Legal__Container a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.Legal__Container a:hover {
+  text-decoration: underline;
+}
+
+.Legal_divider {
+  width: 100%;
+  height: 1px;
+  background-color: #1a212f3d;
+  margin: 10px 0;
+}
+
+/* Responsive Design for smaller screens */
+@media (max-width: 768px) {
+  .Legal {
+    padding: 20px 15px;
+  }
+  
+  .Legal__Container {
+    padding: 20px;
+    gap: 15px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .Legal__Container h1 {
+    font-size: 24px;
+  }
+
+  .Legal__Container h3 {
+    font-size: 20px;
+  }
+  
+  .Legal__Container h4 {
+    font-size: 17px;
+  }
+  
+  .Legal__Container p,
+  .Legal__Container li {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .Legal {
+    padding: 15px 10px;
+  }
+  
+  .Legal__Container {
+    padding: 15px;
+    gap: 12px;
+  }
+  
+  .Legal__Container h1 {
+    font-size: 22px;
+  }
+
+  .Legal__Container h3 {
+    font-size: 18px;
+  }
+  
+  .Legal__Container h4 {
+    font-size: 16px;
+  }
+  
+  .Legal__Container p,
+  .Legal__Container li {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .Legal__Container {
+    padding: 12px;
+  }
+  
+  .Legal__Container h1 {
+    font-size: 20px;
+  }
+  
+  .Legal__Container h3 {
+    font-size: 17px;
+  }
+  
+  .Legal__Container h4 {
+    font-size: 15px;
+  }
+  
+  .Legal__Container p,
+  .Legal__Container li {
+    font-size: 15px;
+  }
+}
+
+/* Large screens - maintain A4 proportions */
+@media (min-width: 1200px) {
+  .Legal__Container {
+    margin: 40px auto;
+  }
+}

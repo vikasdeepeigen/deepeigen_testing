@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .wrapper {
+            width: 100%;
+            background-color: #f8fafc;
+            padding: 30px 0;
+        }
+        .main-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+        }
+        .header-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 28px 32px;
+            color: #ffffff;
+        }
+        .brand-name {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #38bdf8;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+            color: #ffffff;
+        }
+        .body-content {
+            padding: 32px;
+        }
+        .intro-text {
+            font-size: 15px;
+            color: #334155;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .section-heading {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+        .details-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 24px;
+        }
+        .details-table tr:not(:last-child) td {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .details-table td {
+            padding: 12px 16px;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+        .label-cell {
+            font-weight: 600;
+            color: #64748b;
+            width: 38%;
+        }
+        .value-cell {
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .attachment-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+        .attachment-text {
+            font-size: 14px;
+            color: #166534;
+            margin: 0;
+        }
+        .footer {
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 20px 32px;
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="main-card">
+            <div class="header-banner">
+                <div class="brand-name">DeepEigen Admin Notification</div>
+                <h1 class="header-title">Invoice Generated</h1>
+            </div>
+            
+            <div class="body-content">
+                <p class="intro-text">Hello Team,</p>
+                <p class="intro-text">A new course purchase has been successfully completed on the DeepEigen platform, and the invoice has been generated.</p>
+                
+                <div class="section-heading">Purchase Details</div>
+                <table class="details-table">
+                    <tr>
+                        <td class="label-cell">Student Name</td>
+                        <td class="value-cell">{{ firstname }} {{ lastname }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Student Email</td>
+                        <td class="value-cell"><a href="mailto:{{ student_email }}" style="color: #0284c7; text-decoration: none;">{{ student_email }}</a></td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Course</td>
+                        <td class="value-cell" style="font-weight: 700;">{{ course }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Order Number</td>
+                        <td class="value-cell">{{ order_number }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Transaction ID</td>
+                        <td class="value-cell">{{ orderid }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Amount Paid</td>
+                        <td class="value-cell" style="font-weight: 700; color: #059669;">₹{{ amount }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Payment Status</td>
+                        <td class="value-cell">{{ installment_info }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">Purchase Date</td>
+                        <td class="value-cell">{{ purchase_date }}</td>
+                    </tr>
+                </table>
+                
+                <div class="attachment-box">
+                    <p class="attachment-text">The <strong>PDF tax invoice is attached</strong> to this email for accounting and record-keeping purposes.</p>
+                    <p class="attachment-text" style="margin-top: 6px;"><strong>Invoice File:</strong> <code>{{ pdf_filename }}</code></p>
+                </div>
+                
+                <p class="intro-text" style="margin-bottom: 0;">Please keep this invoice for your records.</p>
+            </div>
+            
+            <div class="footer">
+                <p style="margin: 0; font-weight: 700; color: #0f172a;">Regards,<br>DeepEigen System Notification</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
